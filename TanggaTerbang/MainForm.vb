@@ -2,6 +2,7 @@ Imports System.Drawing.Drawing2D
 Imports System.Drawing.Text
 
 Public Class MainForm
+    Private btnRefresh As Button
 
     ' Scales a pixel value for high-DPI screens
     Private Function S(value As Integer) As Integer
@@ -10,6 +11,7 @@ Public Class MainForm
 
     Private Sub MainForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Ui.SetupSidebar(Me)
+        Ui.SetIcon(btnRefresh, &HE72C, Color.FromArgb(27, 36, 48))
         Dim grey = Color.FromArgb(58, 66, 82)
 
         picToday.Image = Glyph(&HE787, grey)
@@ -122,5 +124,6 @@ Public Class MainForm
     Private Sub btnNewJobs_Click(sender As Object, e As EventArgs) Handles btnNewJobs.Click
         Ui.GoToPage(Me, New NewJobForm())
     End Sub
+
 
 End Class
